@@ -21,10 +21,20 @@ class DatabaseSeeder extends Seeder
         BookSeeder::class,
         ]);
 
-    User::create([
-    'name'     => 'User',
-    'email'    => 'test@example.com',
-    'password' => 'password',   // otomatis di-hash oleh cast 'hashed' di model User
+        User::create([
+    'name'     => 'Admin Perpustakaan',
+    'email'    => 'admin@example.com',
+    'password' => 'password',
+    'role'     => 'admin',
 ]);
+
+User::create([
+    'name'     => 'Petugas Perpustakaan',
+    'email'    => 'petugas@example.com',
+    'password' => 'password',
+    'role'     => 'petugas',
+]);
+
+   
     }
 }

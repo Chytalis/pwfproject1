@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,6 +21,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 // 5. Halaman buku dilindungi middleware auth
 Route::middleware('auth')->group(function () {
     Route::resource('books', BookController::class);
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
 });
 
 Route::get('/dashboard', [DashboardController::class, 'index']);
