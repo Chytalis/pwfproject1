@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
@@ -11,9 +12,17 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', [DashboardController::class, 'index']);
+// Authentication
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
+Route::post('/login', [AuthController::class, 'login'])->name('login.process')->middleware('guest');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
-Route::resource('books', BookController::class);
+// 5. Halaman buku dilindungi middleware auth
+Route::middleware('auth')->group(function () {
+    Route::resource('books', BookController::class);
+});
+
+Route::get('/dashboard', [DashboardController::class, 'index']);
 
 Route::get('/categories', [CategoryController::class, 'index']);
 

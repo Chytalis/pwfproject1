@@ -8,11 +8,21 @@
     <header>
         <h1>Library System</h1>
         <nav>
-            <a href="/dashboard">Dashboard</a> |
-            <a href="/books">Books</a> |
-            <a href="/categories">Categories</a> |
-            <a href="/members">Members</a>
-        </nav>
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/books">Books</a> |
+    <a href="/categories">Categories</a> |
+    <a href="/members">Members</a>
+
+    @auth
+        | <span>{{ auth()->user()->name }}</span>
+        <form action="{{ route('logout') }}" method="POST" style="display:inline">
+            @csrf
+            <button type="submit">Logout</button>
+        </form>
+    @else
+        | <a href="{{ route('login') }}">Login</a>
+    @endauth
+</nav>
         <hr>
     </header>
 
