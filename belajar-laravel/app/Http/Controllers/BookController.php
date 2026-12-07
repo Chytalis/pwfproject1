@@ -3,15 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class BookController extends Controller
 {
-    /**
-     * Aturan validasi (dipakai untuk store dan update).
-     * Pada update, judul milik buku itu sendiri dikecualikan dari cek unique.
-     */
     private function rules(?Book $book = null): array
     {
         return [
@@ -29,6 +26,9 @@ class BookController extends Controller
             'stock' => [
                 'required', 'integer', 'min:0', 'max:1000',
             ],
+            'category_id' => [
+                'required', 'exists:categories,id',
+            ],
         ];
     }
 
@@ -40,6 +40,7 @@ class BookController extends Controller
             'integer'      => ':attribute harus berupa bilangan bulat.',
             'digits'       => ':attribute harus terdiri dari :digits digit.',
             'unique'       => ':attribute sudah terdaftar, gunakan yang lain.',
+            'exists'       => ':attribute yang dipilih tidak tersedia.',
             'min.string'   => ':attribute minimal :min karakter.',
             'max.string'   => ':attribute maksimal :max karakter.',
             'min.numeric'  => ':attribute tidak boleh kurang dari :min.',
@@ -51,22 +52,24 @@ class BookController extends Controller
     private function attributes(): array
     {
         return [
-            'title'  => 'Judul buku',
-            'author' => 'Nama penulis',
-            'year'   => 'Tahun terbit',
-            'stock'  => 'Stok',
+            'title'       => 'Judul buku',
+            'author'      => 'Nama penulis',
+            'year'        => 'Tahun terbit',
+            'stock'       => 'Stok',
+            'category_id' => 'Kategori',
         ];
     }
 
     public function index()
     {
-        $books = Book::all();
+        $books = Book::with('category')->get();
         return view('books.index', compact('books'));
     }
 
     public function create()
     {
-        return view('books.create');
+        $categories = Category::orderBy('name')->get();
+        return view('books.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -85,12 +88,14 @@ class BookController extends Controller
 
     public function show(Book $book)
     {
+        $book->load('category');
         return view('books.show', compact('book'));
     }
 
     public function edit(Book $book)
     {
-        return view('books.edit', compact('book'));
+        $categories = Category::orderBy('name')->get();
+        return view('books.edit', compact('book', 'categories'));
     }
 
     public function update(Request $request, Book $book)

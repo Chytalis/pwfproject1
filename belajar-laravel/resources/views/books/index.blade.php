@@ -5,6 +5,10 @@
 @section('content')
     <h2>Daftar Buku</h2>
 
+    @if(session('success'))
+        <p style="color: green;">{{ session('success') }}</p>
+    @endif
+
     <p><a href="{{ route('books.create') }}">+ Tambah Buku</a></p>
 
     <table border="1" cellpadding="6" cellspacing="0">
@@ -12,15 +16,17 @@
             <th>ID</th>
             <th>Judul</th>
             <th>Penulis</th>
+            <th>Kategori</th>
             <th>Tahun Terbit</th>
             <th>Stok</th>
             <th>Aksi</th>
         </tr>
-        @foreach($books as $book)
+        @forelse($books as $book)
             <tr>
                 <td>{{ $book->id }}</td>
                 <td>{{ $book->title }}</td>
                 <td>{{ $book->author }}</td>
+                <td>{{ $book->category?->name ?? 'Belum ada kategori' }}</td>
                 <td>{{ $book->year }}</td>
                 <td>{{ $book->stock }}</td>
                 <td>
@@ -35,6 +41,8 @@
                     </form>
                 </td>
             </tr>
-        @endforeach
+        @empty
+            <tr><td colspan="7">Belum ada data buku.</td></tr>
+        @endforelse
     </table>
 @endsection
