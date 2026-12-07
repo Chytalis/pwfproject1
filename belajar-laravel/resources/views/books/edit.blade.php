@@ -5,15 +5,43 @@
 @section('content')
     <h2>Edit Buku</h2>
 
-    <form action="{{ route('books.update', $book) }}" method="POST">
+    <form action="{{ route('books.update', $book) }}" method="POST" novalidate>
         @csrf
         @method('PUT')
 
-        <p>Judul<br><input type="text" name="title" value="{{ $book->title }}"></p>
-        <p>Penulis<br><input type="text" name="author" value="{{ $book->author }}"></p>
-        <p>Tahun Terbit<br><input type="number" name="year" value="{{ $book->year }}"></p>
-        <p>Stok<br><input type="number" name="stock" value="{{ $book->stock }}"></p>
+        <div>
+            <label>Judul Buku</label><br>
+            <input type="text" name="title" value="{{ old('title', $book->title) }}">
+            @error('title')
+                <p style="color: red;">{{ $message }}</p>
+            @enderror
+        </div>
 
+        <div>
+            <label>Penulis</label><br>
+            <input type="text" name="author" value="{{ old('author', $book->author) }}">
+            @error('author')
+                <p style="color: red;">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label>Tahun Terbit</label><br>
+            <input type="number" name="year" value="{{ old('year', $book->year) }}">
+            @error('year')
+                <p style="color: red;">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label>Stok</label><br>
+            <input type="number" name="stock" value="{{ old('stock', $book->stock) }}">
+            @error('stock')
+                <p style="color: red;">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <br>
         <button type="submit">Update</button>
         <a href="{{ route('books.index') }}">Batal</a>
     </form>
