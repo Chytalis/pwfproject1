@@ -1,14 +1,32 @@
 @extends('layouts.app')
 
-@section('title', 'Data Member')
+@section('title', 'Data Anggota')
 
 @section('content')
-   <body style="background-color: #bf6d2e;"> 
-    <h2>Data Member</h2>
+    <h2>Data Anggota</h2>
 
-    <ul>
+    @include('partials.errors')
+
+    <p><a href="{{ route('members.create') }}">+ Tambah Anggota</a></p>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Kode</th>
+            <th>Nama</th>
+            <th>Telepon</th>
+            <th>Alamat</th>
+            <th>Jumlah Peminjaman</th>
+        </tr>
         @foreach($members as $member)
-            <li>{{ $member }}</li>
+            <tr>
+                <td>{{ $member->id }}</td>
+                <td>{{ $member->member_code }}</td>
+                <td>{{ $member->name }}</td>
+                <td>{{ $member->phone }}</td>
+                <td>{{ $member->address }}</td>
+                <td>{{ $member->borrowings_count }}</td>
+            </tr>
         @endforeach
-    </ul>
+    </table>
 @endsection

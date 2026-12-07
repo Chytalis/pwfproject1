@@ -3,14 +3,14 @@
 @section('title', 'Dashboard')
 
 @section('content')
-
-    <body style="background-color: #2f875b;">
-    <h2>{{ $title }}</h2>
-    <p>{{ $description }}</p>
+    <h2>Dashboard</h2>
+    <p>Selamat datang di Sistem Informasi Perpustakaan.</p>
 
     <ul>
-        <li>Jumlah buku: {{ $totalBooks }}</li>
-        <li>Jumlah member: {{ $totalMembers }}</li>
         <li>Jumlah kategori: {{ $totalCategories }}</li>
+        <li>Jumlah buku: {{ $totalBooks }}</li>
+        <li>Jumlah anggota: {{ $totalMembers }}</li>
+        <li>Jumlah transaksi peminjaman: {{ $totalBorrowings }}</li>
+        <li>Transaksi yang masih berjalan: {{ $activeBorrowings }}</li>
     </ul>
 @endsection

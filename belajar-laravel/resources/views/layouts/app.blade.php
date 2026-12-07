@@ -8,10 +8,11 @@
     <header>
         <h1>Library System</h1>
         <nav>
-    <a href="/dashboard">Dashboard</a> |
-    <a href="/books">Books</a> |
-    <a href="/categories">Categories</a> |
-    <a href="/members">Members</a>
+    <a href="{{ route('dashboard') }}">Dashboard</a> |
+    <a href="{{ route('categories.index') }}">Kategori</a> |
+    <a href="{{ route('books.index') }}">Buku</a> |
+    <a href="{{ route('members.index') }}">Anggota</a> |
+    <a href="{{ route('borrowings.index') }}">Peminjaman</a>
 
     @can('manage-users')
         | <a href="{{ route('users.index') }}">Kelola Pengguna</a>
